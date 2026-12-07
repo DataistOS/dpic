@@ -1,0 +1,42 @@
+# General Section (Metadata)
+name: dpic
+homepage: https://dpic.dataist.ir/
+repository: https://github.com/DataistOS/dpic
+issue_tracker: https://github.com/DataistOS/dpic/issues
+documentation: https://dpic.dataist.ir/
+description: "DPIC: Educational book reader built with Flutter and Sphinx documentation"
+publish_to: 'none'
+version: 0.1.0+1
+
+# Environment
+environment:
+  sdk: ^3.8.1
+
+# Dependencies
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Localizations
+  flutter_localizations:
+    sdk: flutter
+
+  # Web
+  # WebView
+  flutter_inappwebview: ^6.1.5
+
+# Development Dependencies
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linter / Code Style
+  flutter_lints: ^5.0.0
+
+# Flutter specific configurations
+flutter:
+  uses-material-design: true
+
+  # Assets & Resources
+  assets:
+    - docs/_build/html/

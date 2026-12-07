@@ -1,75 +1,99 @@
-# Minimal makefile for Sphinx documentation
+# Path: Makefile
 #
+# Root Makefile for DPIC (Flutter + Sphinx documentation).
+# Orchestrates documentation builds, JSON conversion, Flutter workflows,
+# and build artifact cleanup from the repository root.
 
-SPHINXOPTS    ?=
-SPHINXBUILD   ?= sphinx-build
-SOURCEDIR     = .
-BUILDDIR      = _build
+# ==============================================================================
+# Configuration Variables
+# ==============================================================================
 
-# Put it first so that "make" without argument is like "make help".
+# Root directory containing Sphinx sources and build scripts.
+DOCS_DIR := docs
+
+# Output directory for single-version Sphinx HTML documentation.
+BUILD_HTML_DIR := $(DOCS_DIR)/_build/html
+
+# Flutter CLI executable (override via environment or CLI if needed).
+FLUTTER ?= flutter
+
+# Python 3 executable used for documentation conversion scripts.
+PYTHON ?= python3
+
+# ==============================================================================
+# Phony Targets
+# ==============================================================================
+
+.PHONY: help build-all build-all-log build-multiversion \
+	docs-json docs-html docs-multiversion docs-log \
+	flutter-pub flutter-analyze flutter-run clean-build
+
+# ==============================================================================
+# Default & Help Targets
+# ==============================================================================
+
+# Prints available Make targets and their descriptions (default target).
 help:
-	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@echo "Available targets:"
+	@echo "  make build-all          Run 'make build-all' inside docs/"
+	@echo "  make build-all-log      Run 'make build-all-log' inside docs/"
+	@echo "  make build-multiversion Run 'make build-multiversion' inside docs/"
+	@echo "  make docs-json          Run rst_to_json.py inside docs/"
+	@echo "  make docs-html          Build single HTML in docs/_build/html"
+	@echo "  make docs-multiversion  Alias for 'make build-multiversion'"
+	@echo "  make docs-log           Run 'make build-all-log' inside docs/"
+	@echo "  make flutter-pub        Run 'flutter pub get' at root"
+	@echo "  make flutter-analyze    Run 'flutter analyze' at root"
+	@echo "  make flutter-run        Run 'flutter run' at root"
+	@echo "  make clean-build        Clean Flutter build/ and docs/_build/"
 
-.PHONY: help Makefile build-all build-all-log build-multiversion
+# ==============================================================================
+# Documentation Targets
+# ==============================================================================
 
-# Catch-all target: route all unknown targets to Sphinx using the new
-# "make mode" option. $(O) is meant as a shortcut for $(SPHINXOPTS).
-%: Makefile
-	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-
-# Target to clean and build HTML, EPUB, and PDF formats
+# Runs the full documentation build target inside $(DOCS_DIR).
 build-all:
-	@echo "=================================================="
-	@echo "Running plan.rst to plan.json sync script..."
-	@echo "=================================================="
-	python3 _script/rst_to_json.py
+	@$(MAKE) -C $(DOCS_DIR) build-all
 
-	@echo "=================================================="
-	@echo "Cleaning previous builds..."
-	@echo "=================================================="
-	rm -rf _build/*
-
-	@echo "=================================================="
-	@echo "Generating HTML website..."
-	@echo "=================================================="
-	sphinx-build -b html . _build/html
-
-	@echo "=================================================="
-	@echo "Generating EPUB ebook..."
-	@echo "=================================================="
-	sphinx-build -b epub . _build/epub
-
-	@echo "=================================================="
-	@echo "Generating PDF documentation..."
-	@echo "=================================================="
-	sphinx-build -b latex . _build/latex
-	@echo "Compiling LaTeX to PDF via xelatex (Pass 1)..."
-	cd _build/latex && xelatex -interaction=nonstopmode *.tex
-	@echo "Re-compiling LaTeX to finalize cross-references (Pass 2)..."
-	cd _build/latex && xelatex -interaction=nonstopmode *.tex
-
-	@echo "=================================================="
-	@echo "ALL BUILDS COMPLETED SUCCESSFULLY!"
-	@echo "=================================================="
-
-# Target to run build-all and save timestamped logs into _templates directory
+# Runs the logged full documentation build target inside $(DOCS_DIR).
 build-all-log:
-	@mkdir -p _templates
-	@$(MAKE) build-all 2>&1 | tee "_templates/logs/$$(date +'%Y%m%d%H%M%S')_build_logs.txt"
+	@$(MAKE) -C $(DOCS_DIR) build-all-log
 
+# Builds multi-version documentation inside $(DOCS_DIR).
 build-multiversion:
-	@echo "=================================================="
-	@echo "Running plan.rst to plan.json sync script..."
-	@echo "=================================================="
-	python3 _script/rst_to_json.py
-	@echo "=================================================="
-	@echo "Cleaning previous multiversion HTML build..."
-	@echo "=================================================="
-	rm -rf _build/html
-	@echo "=================================================="
-	@echo "Generating Multi-version HTML website via Git..."
-	@echo "=================================================="
-	sphinx-multiversion . _build/html
-	@echo "=================================================="
-	@echo "MULTIVERSION HTML BUILD COMPLETED SUCCESSFULLY!"
-	@echo "=================================================="
+	@$(MAKE) -C $(DOCS_DIR) build-multiversion
+
+# Converts reStructuredText (.rst) sources to JSON via rst_to_json.py.
+docs-json:
+	@$(PYTHON) $(DOCS_DIR)/_script/rst_to_json.py
+
+# Builds standalone HTML documentation into $(BUILD_HTML_DIR).
+docs-html:
+	@$(MAKE) -C $(DOCS_DIR) html
+
+# Alias for build-multiversion.
+docs-multiversion: build-multiversion
+
+# Alias running build-all-log inside $(DOCS_DIR).
+docs-log:
+	@$(MAKE) -C $(DOCS_DIR) build-all-log
+
+# ==============================================================================
+# Flutter & Maintenance Targets
+# ==============================================================================
+
+# Fetches Flutter and Dart package dependencies at the project root.
+flutter-pub:
+	@$(FLUTTER) pub get
+
+# Runs static analysis on the Flutter project at the root.
+flutter-analyze:
+	@$(FLUTTER) analyze
+
+# Launches the Flutter application from the project root.
+flutter-run:
+	@$(FLUTTER) run
+
+# Removes generated Flutter build directories, .dart_tool, and Sphinx build output.
+clean-build:
+	@rm -rf build .dart_tool $(DOCS_DIR)/_build

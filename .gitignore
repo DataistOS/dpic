@@ -3,9 +3,13 @@ _build/
 docs/_build/
 site/
 _source/downloads
+docs/_source/downloads
 _templates/logs
+docs/_templates/logs/
 _templates/checklist/
+docs/_templates/checklist/
 _templates/docs_as_code
+docs/_templates/docs_as_code/
 
 # -- Python Environment & Virtual Environments -------------------------------
 .venv/
@@ -14,9 +18,7 @@ env/
 ENV/
 .env
 .logs
-.idea/
-.DS_Store
-Thumbs.db
+docs/.logs
 
 # -- Python Byte-compiled / Optimized Files ----------------------------------
 __pycache__/
@@ -31,3 +33,23 @@ ipython_config.py
 # -- Type Checkers & Linters -------------------------------------------------
 .mypy_cache/
 .pytest_cache/
+
+# -- Flutter / Dart Build & Tooling ------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+**/ephemeral/
+**/GeneratedPluginRegistrant.*
+*.lock
+!pubspec.lock
+
+# -- IDE, Editors & OS Artifacts ---------------------------------------------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.log

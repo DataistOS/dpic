@@ -1,67 +1,29 @@
-## DPIC (Dataist Professional Institute Certification)
+# DPIC
 
-This repository contains the source files and documentation for the **DPIC** book, built using Sphinx and localized for Persian (RTL).
+An educational book reader built with **Flutter** and **Sphinx** documentation.
 
----
+## Overview
 
-### 🚀 Getting Started
+DPIC pairs Sphinx-generated educational documentation with a Flutter reader interface, using `flutter_inappwebview` for web rendering and `Makefile` targets to streamline documentation builds, asset conversion, and Flutter workflows.
 
-#### Prerequisites
-Make sure you have Python (>= 3.8) and Git installed on your system.
+## Project Structure
 
-#### Installation
-1. Clone the repository:
+- `docs/` — Sphinx documentation sources, build scripts (`_script/rst_to_json.py`), and generated output (`docs/_build/html/`).
+- `lib/` — Flutter application source code and feature modules.
+- `linux/` — Linux desktop runner and build configuration.
+- `test/` — Widget and unit tests.
+- `Makefile` — Automation targets for Sphinx documentation and Flutter tasks.
+- `pubspec.yaml` — Flutter dependencies, SDK constraints (`^3.8.1`), and bundled assets (`docs/_build/html/`).
 
-   ```bash
-   git clone [https://github.com/DataistOS/dpic.git](https://github.com/DataistOS/dpic.git)
-   cd dpic
-   ```
+## Getting Started
 
-2. Install dependencies (using the Iranian PyPI mirror to bypass restrictions):
-   
-   ```bash
-   pip install sphinx myst-parser sphinx-rtd-theme sphinx-multiversion -i [https://mirror-pypi.runflare.com/simple](https://mirror-pypi.runflare.com/simple)
-   ```
+### Prerequisites
 
-#### Build Commands
+- Flutter SDK (`^3.8.1`)
+- Python 3 and Sphinx (for building documentation)
+- `make`
 
-Depending on your needs, you can use one of the following commands to compile the documentation into HTML:
-
-1. Draft Mode (Local Live Preview)
-
-To compile your current untracked/local drafts without making a Git commit, use:
-Bash
-
-   ```bash
-   sphinx-build -c . _source _build/html
-   
-   ```
-
-Output location: _build/html/index.html
-
-2. Multi-Version Mode (Production Build)
-To build all Git branches and tags (e.g., main, master, heuristic) after committing your changes:
-Bash
+### Install Dependencies
 
 ```bash
-rm -rf _build/multiversion && sphinx-multiversion -c . _source _build/multiversion
-   ```
-Output location: _build/multiversion/
-
-#
-📂 Project Structure
-```
-Plaintext
-├── _build/               # Compiled HTML outputs (Git ignored)
-├── _source/              # Main book content (.rst files)
-├── _static/              # Custom assets, CSS, and fonts
-├── _templates/           # Sphinx HTML custom templates
-├── conf.py               # Sphinx configuration file
-└── README.md             # This documentation guide
-```
-#
-✍️ Contribution Guide
-- Create a new branch for your edits (e.g., git checkout -b feature/chapter-X).
-- Write your content inside the _source/ directory using reStructuredText (RST).
-- Keep Linux commands and syntax code blocks Left-to-Right (LTR).
-- Verify the layout using the Draft Mode build command before sending a Merge Request.
+flutter pub get
