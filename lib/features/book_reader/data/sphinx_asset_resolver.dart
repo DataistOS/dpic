@@ -2,7 +2,9 @@
 class SphinxAssetResolver {
   final String htmlRootAssetPath;
 
-  const SphinxAssetResolver({this.htmlRootAssetPath = 'docs/_build/html'});
+  const SphinxAssetResolver({
+    this.htmlRootAssetPath = 'docs/sphinx/_build/html',
+  });
 
   String resolveAssetPath(String relativeOrPagePath) {
     final withoutFragment = relativeOrPagePath

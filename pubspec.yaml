@@ -6,7 +6,7 @@ issue_tracker: https://github.com/DataistOS/dpic/issues
 documentation: https://dpic.dataist.ir/
 description: "DPIC: Educational book reader built with Flutter and Sphinx documentation"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+1
 
 # Environment
 environment:
@@ -39,4 +39,4 @@ flutter:
 
   # Assets & Resources
   assets:
-    - docs/_build/html/
+    - docs/sphinx/_build/html/
