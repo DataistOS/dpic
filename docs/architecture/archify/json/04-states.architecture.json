@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "dpic — Build & Reader Lifecycle States",
+    "subtitle": "Source preparation, active artifact generation, published single/multiversion docs, and cleaned state",
+    "output": "docs/architecture/archify/html/04-states.html"
+  },
+  "components": [
+    {
+      "id": "source_ready_state",
+      "type": "database",
+      "label": "Sources & VERSION Ready",
+      "sublabel": "RST/MD files, stats & version resolved",
+      "pos": [50, 195],
+      "size": [215, 65],
+      "tag": "prepared"
+    },
+    {
+      "id": "building_docs_state",
+      "type": "backend",
+      "label": "Build In Progress",
+      "sublabel": "rst_to_json, sphinx-build & xelatex",
+      "pos": [330, 115],
+      "size": [220, 65],
+      "tag": "building"
+    },
+    {
+      "id": "published_docs_state",
+      "type": "frontend",
+      "label": "Artifacts Generated",
+      "sublabel": "_build/html, epub, latex & reader UI",
+      "pos": [330, 290],
+      "size": [225, 65],
+      "tag": "generated"
+    },
+    {
+      "id": "cleaned_workspace_state",
+      "type": "security",
+      "label": "Workspace Cleaned",
+      "sublabel": "clean-build purges _build & build/",
+      "pos": [615, 195],
+      "size": [225, 65],
+      "tag": "clean"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Documentation & Artifact States",
+      "wraps": ["source_ready_state", "building_docs_state", "published_docs_state", "cleaned_workspace_state"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "source_ready_state",
+      "to": "building_docs_state",
+      "label": "trigger make",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "building_docs_state",
+      "to": "published_docs_state",
+      "label": "emit outputs",
+      "variant": "dashed"
+    },
+    {
+      "from": "published_docs_state",
+      "to": "cleaned_workspace_state",
+      "label": "clean-build",
+      "variant": "emphasis",
+      "labelAt": [585, 172]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Predictable Build & Cleanup States",
+      "items": [
+        "Moves cleanly from source/version readiness through multi-format compilation into generated outputs",
+        "Supports clean-build to reset generated _build, build/, and .dart_tool artifacts when needed"
+      ]
+    }
+  ]
+}

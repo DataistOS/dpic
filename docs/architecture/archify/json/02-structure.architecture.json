@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "dpic — Repository & Module Structure",
+    "subtitle": "Root Makefile, docs/sphinx layout, docs/architecture/archify, and lib/book_reader",
+    "output": "docs/architecture/archify/html/02-structure.html"
+  },
+  "components": [
+    {
+      "id": "dpic_root_make",
+      "type": "backend",
+      "label": "Root Makefile & pubspec",
+      "sublabel": "Orchestrates docs & flutter targets",
+      "pos": [45, 120],
+      "size": [225, 65],
+      "tag": "root config"
+    },
+    {
+      "id": "dpic_sphinx_src",
+      "type": "database",
+      "label": "docs/sphinx (_source & _script)",
+      "sublabel": "conf.py, VERSION, RST/MD & rst_to_json",
+      "pos": [335, 120],
+      "size": [240, 65],
+      "tag": "sphinx src"
+    },
+    {
+      "id": "dpic_sphinx_out",
+      "type": "frontend",
+      "label": "docs/sphinx (_build & _static)",
+      "sublabel": "html/epub/latex, _templates & _static",
+      "pos": [640, 120],
+      "size": [240, 65],
+      "tag": "sphinx out"
+    },
+    {
+      "id": "dpic_archify_dir",
+      "type": "backend",
+      "label": "docs/architecture/archify",
+      "sublabel": "archify-build.sh, json & html views",
+      "pos": [195, 295],
+      "size": [235, 65],
+      "tag": "archify"
+    },
+    {
+      "id": "dpic_flutter_lib",
+      "type": "frontend",
+      "label": "lib (main, app & book_reader)",
+      "sublabel": "Flutter app & reader feature modules",
+      "pos": [495, 295],
+      "size": [235, 65],
+      "tag": "flutter lib"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "dpic Code & Docs Layout",
+      "wraps": ["dpic_root_make", "dpic_sphinx_src", "dpic_sphinx_out", "dpic_archify_dir", "dpic_flutter_lib"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "dpic_root_make",
+      "to": "dpic_sphinx_src",
+      "label": "invoke docs",
+      "variant": "emphasis",
+      "labelAt": [305, 96]
+    },
+    {
+      "from": "dpic_sphinx_src",
+      "to": "dpic_sphinx_out",
+      "label": "render outputs",
+      "variant": "emphasis",
+      "labelAt": [605, 96]
+    },
+    {
+      "from": "dpic_root_make",
+      "to": "dpic_flutter_lib",
+      "label": "flutter targets",
+      "variant": "dashed"
+    },
+    {
+      "from": "dpic_archify_dir",
+      "to": "dpic_sphinx_src",
+      "label": "system views",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Isolated Sphinx & Architecture Trees",
+      "items": [
+        "Groups Sphinx sources, scripts, templates, static files, and builds cleanly under docs/sphinx",
+        "Keeps Archify diagrams separate under docs/architecture/archify alongside Flutter reader code"
+      ]
+    }
+  ]
+}

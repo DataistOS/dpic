@@ -9,7 +9,7 @@
 # ==============================================================================
 
 # Root directory containing Sphinx sources and build scripts.
-DOCS_DIR := docs
+DOCS_DIR := docs/sphinx
 
 # Output directory for single-version Sphinx HTML documentation.
 BUILD_HTML_DIR := $(DOCS_DIR)/_build/html
@@ -35,17 +35,17 @@ PYTHON ?= python3
 # Prints available Make targets and their descriptions (default target).
 help:
 	@echo "Available targets:"
-	@echo "  make build-all          Run 'make build-all' inside docs/"
-	@echo "  make build-all-log      Run 'make build-all-log' inside docs/"
-	@echo "  make build-multiversion Run 'make build-multiversion' inside docs/"
-	@echo "  make docs-json          Run rst_to_json.py inside docs/"
-	@echo "  make docs-html          Build single HTML in docs/_build/html"
+	@echo "  make build-all          Run 'make build-all' inside $(DOCS_DIR)/"
+	@echo "  make build-all-log      Run 'make build-all-log' inside $(DOCS_DIR)/"
+	@echo "  make build-multiversion Run 'make build-multiversion' inside $(DOCS_DIR)/"
+	@echo "  make docs-json          Run rst_to_json.py inside $(DOCS_DIR)/"
+	@echo "  make docs-html          Build single HTML in $(BUILD_HTML_DIR)"
 	@echo "  make docs-multiversion  Alias for 'make build-multiversion'"
-	@echo "  make docs-log           Run 'make build-all-log' inside docs/"
+	@echo "  make docs-log           Run 'make build-all-log' inside $(DOCS_DIR)/"
 	@echo "  make flutter-pub        Run 'flutter pub get' at root"
 	@echo "  make flutter-analyze    Run 'flutter analyze' at root"
 	@echo "  make flutter-run        Run 'flutter run' at root"
-	@echo "  make clean-build        Clean Flutter build/ and docs/_build/"
+	@echo "  make clean-build        Clean Flutter build/ and $(DOCS_DIR)/_build/"
 
 # ==============================================================================
 # Documentation Targets

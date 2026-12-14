@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "dpic — Docs Sync & Multi-Format Build Flow",
+    "subtitle": "Fetching remote checklist, counting words/pages, converting RST to JSON, and rendering HTML/EPUB/PDF",
+    "output": "docs/architecture/archify/html/03-flows.html"
+  },
+  "components": [
+    {
+      "id": "sync_stats_step",
+      "type": "backend",
+      "label": "Checklist & Word Stats",
+      "sublabel": "Fetch checklist.rst & update download.rst",
+      "pos": [45, 195],
+      "size": [225, 65],
+      "tag": "step 1"
+    },
+    {
+      "id": "rst_json_step",
+      "type": "database",
+      "label": "rst_to_json.py Conversion",
+      "sublabel": "Transform RST topics into JSON data",
+      "pos": [335, 195],
+      "size": [225, 65],
+      "tag": "step 2"
+    },
+    {
+      "id": "render_formats_step",
+      "type": "frontend",
+      "label": "HTML, EPUB & XeLaTeX PDF",
+      "sublabel": "sphinx-build & multiversion outputs",
+      "pos": [625, 115],
+      "size": [230, 65],
+      "tag": "step 3"
+    },
+    {
+      "id": "logs_archive_step",
+      "type": "security",
+      "label": "Logs & Clean Build",
+      "sublabel": "Timestamped logs & clean-build target",
+      "pos": [625, 290],
+      "size": [230, 65],
+      "tag": "step 4"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Sphinx & Release Build Flow",
+      "wraps": ["sync_stats_step", "rst_json_step", "render_formats_step", "logs_archive_step"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "sync_stats_step",
+      "to": "rst_json_step",
+      "label": "prepared sources",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "rst_json_step",
+      "to": "render_formats_step",
+      "label": "build artifacts",
+      "variant": "emphasis",
+      "labelAt": [590, 96]
+    },
+    {
+      "from": "render_formats_step",
+      "to": "logs_archive_step",
+      "label": "record & clean",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Automated Publishing Pipeline",
+      "items": [
+        "Downloads remote checklist_remote.rst and computes word/page estimates for download.rst",
+        "Runs rst_to_json.py and compiles HTML, EPUB, LaTeX/XeLaTeX PDF, and multiversion builds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "dpic — System Context & Boundaries",
+    "subtitle": "Sphinx knowledge base under docs/sphinx, remote checklist sync, and Flutter book reader client",
+    "output": "docs/architecture/archify/html/01-context.html"
+  },
+  "components": [
+    {
+      "id": "dpic_reader",
+      "type": "external",
+      "label": "Reader / Maintainer",
+      "sublabel": "Read docs, build books & open app",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "tag": "actor"
+    },
+    {
+      "id": "dpic_sphinx_sys",
+      "type": "backend",
+      "label": "Sphinx Docs (docs/sphinx)",
+      "sublabel": "_source RST/MD, rst_to_json & builds",
+      "pos": [
+        315,
+        115
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "docs pipeline"
+    },
+    {
+      "id": "dpic_flutter_app",
+      "type": "frontend",
+      "label": "dpic Flutter App",
+      "sublabel": "app.dart, main.dart & book_reader",
+      "pos": [
+        315,
+        290
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "reader client"
+    },
+    {
+      "id": "dpic_remote_git",
+      "type": "cloud",
+      "label": "GitHub & datapackverse",
+      "sublabel": "Remote checklist & multiversion git",
+      "pos": [
+        615,
+        200
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "external"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "dpic Documentation & Reader System",
+      "wraps": [
+        "dpic_sphinx_sys",
+        "dpic_flutter_app"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "dpic_reader",
+      "to": "dpic_sphinx_sys",
+      "label": "build docs",
+      "variant": "emphasis",
+      "labelAt": [
+        255,
+        96
+      ]
+    },
+    {
+      "from": "dpic_reader",
+      "to": "dpic_flutter_app",
+      "label": "open reader",
+      "variant": "dashed",
+      "labelAt": [
+        323,
+        282
+      ]
+    },
+    {
+      "from": "dpic_sphinx_sys",
+      "to": "dpic_remote_git",
+      "label": "fetch & versions",
+      "variant": "emphasis",
+      "labelAt": [
+        635,
+        194
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Knowledge Base & Reader",
+      "items": [
+        "Maintains Sphinx sources, templates, scripts, and multi-format builds inside docs/sphinx",
+        "Pairs documented knowledge and checklists with a Flutter book reader experience"
+      ]
+    }
+  ]
+}

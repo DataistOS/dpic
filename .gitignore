@@ -53,3 +53,10 @@ build/
 .DS_Store
 Thumbs.db
 *.log
+docs/sphinx/_build/
+docs/sphinx/_source/downloads
+docs/sphinx/_source/download.rst
+docs/sphinx/_templates/logs/
+docs/sphinx/_templates/checklist/
+docs/sphinx/_templates/docs_as_code/access_matrix_service.dart
+docs/sphinx/.logs

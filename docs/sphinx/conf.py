@@ -114,7 +114,7 @@ def download_checklist():
     if not os.path.exists(target_dir):
         os.makedirs(target_dir)
 
-    url = "https://raw.githubusercontent.com/DataistOS/datapackverse/heuristic/checklist.rst"
+    url = "https://raw.githubusercontent.com/DataistOS/datapackverse/heuristic/assets/checklist.rst"
     try:
         response = requests.get(url, timeout=10)
         if response.status_code == 200:
